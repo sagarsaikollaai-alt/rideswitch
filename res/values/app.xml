@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">RideSwitch Test</string>
+  <string name="app_name">RideSwitch</string>
+  <color name="plum">#2B1F3E</color>
   <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
-    <item name="android:colorPrimary">#0B5D3B</item><item name="android:colorAccent">#0B5D3B</item>
-    <item name="android:statusBarColor">#0B5D3B</item><item name="android:windowBackground">@android:color/white</item>
+    <item name="android:colorPrimary">#2B1F3E</item><item name="android:colorAccent">#6A5A86</item>
+    <item name="android:statusBarColor">#F4F2F7</item><item name="android:navigationBarColor">#F4F2F7</item><item name="android:windowBackground">#F4F2F7</item>
+    <item name="android:windowLightStatusBar">true</item>
+  </style>
+  <style name="Sheet" parent="@android:style/Theme.Material.Light.Dialog.NoActionBar">
+    <item name="android:windowBackground">@android:color/transparent</item><item name="android:windowMinWidthMinor">100%</item><item name="android:windowMinWidthMajor">100%</item>
+    <item name="android:windowIsFloating">true</item><item name="android:colorAccent">#6A5A86</item>
   </style>
 </resources>

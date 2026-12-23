@@ -4,6 +4,15 @@ One Android app for passengers. Enter a trip once, see Uber and Ola on their own
 
 It does not read, change or fill in those pages, collect prices, or store logins. Uber's published API rules forbid comparing its prices with competitors, so any price table needs permission first. Read both companies' website terms before a public launch.
 
+## Code
+
+- `MainActivity`: the six screens (Home, Choose, Book, Waiting, Switch, My rides) and what each button does.
+- `Look`: colours, typeface, buttons and the bottom sheet. `Dial`: the waiting dial.
+- `Links`: trip addresses and which links may open. `Wait`: the one-minute timer. Neither uses Android, so both are tested alone.
+- `design/rideswitch-ui.png`: the approved design. The typeface is Outfit (SIL Open Font License, in `assets`).
+
+The last trip and the wait times are kept on the phone only. The reminder needs the app open on screen.
+
 ## Build
 
 `./build.sh ANDROID_JAR KEYSTORE`, with `android.jar` from the Android 34 SDK. On Ubuntu: `apt install aapt apksigner zipalign dalvik-exchange` and a JDK. The test key is not in this repository. A build signed with another key cannot update an installed app; uninstall first.
