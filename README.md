@@ -1,10 +1,19 @@
 # RideSwitch (test version)
 
-One Android app for passengers. Enter a trip once, see Uber and Ola on their own web pages, and move to the other one when no captain accepts.
+For passengers, on Android (this folder) and iPhone (`ios/`). Enter a trip once, see Uber and Ola on their own web pages, and move to the other one when no captain accepts.
 
 It does not read, change or fill in those pages, collect prices, or store logins. Uber's published API rules forbid comparing its prices with competitors, so any price table needs permission first. Read both companies' website terms before a public launch.
 
-## Code
+## iPhone
+
+Open `ios/RideSwitch.xcodeproj` in Xcode 16 or newer (iOS 16 and up). SwiftUI, no other libraries. `Core.swift` holds the rules, `Page.swift` the web pages, `Model.swift` the trip and searches, `Look.swift` and `Screens.swift` the design.
+
+- `.github/workflows/ios.yml` builds it on a GitHub Mac, runs `LogicTests` and `UITests`, and keeps the pictures.
+- Not yet built on a Mac. So far only the logic checks have run, and the screens were compiled against small stand-ins for Apple's libraries.
+- Differences from Android: places come from Apple's map search, and tapped links to another address are reopened inside so that iOS does not hand them to the Uber or Ola app.
+- After adding a file, run `ruby ios/project.rb`.
+
+## Android code
 
 - `MainActivity`: the six screens (Home, Choose, Book, Waiting, Switch, My rides) and what each button does.
 - `Look`: colours, typeface, buttons and the bottom sheet. `Dial`: the waiting dial.
@@ -13,11 +22,11 @@ It does not read, change or fill in those pages, collect prices, or store logins
 
 The last trip and the wait times are kept on the phone only. The reminder needs the app open on screen.
 
-## Build
+## Android build
 
 `./build.sh ANDROID_JAR KEYSTORE`, with `android.jar` from the Android 34 SDK. On Ubuntu: `apt install aapt apksigner zipalign dalvik-exchange` and a JDK. The test key is not in this repository. A build signed with another key cannot update an installed app; uninstall first.
 
-## Tests
+## Android tests
 
 - `test/LogicTest.java`: links, blocked addresses, timer. Plain Java.
 - `test/device`: presses through the app on a phone or emulator. Build it with `test/device/build.sh`, install both APKs, then run

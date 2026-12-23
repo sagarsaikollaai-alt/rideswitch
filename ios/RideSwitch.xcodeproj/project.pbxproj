@@ -1,0 +1,487 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		104DA8D0EADA4937213ED6BA /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C837F368C7D179902B05A157 /* Foundation.framework */; };
+		1BD8E4A3A3BAFE38EDD8BFDB /* outfit-license.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8AFBEC7027843346A50F0398 /* outfit-license.txt */; };
+		1CA2AD5ED1A4799AA53194EA /* Look.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20944BA142845C35B6797BD3 /* Look.swift */; };
+		242C8F50A187C8592E2DF7E0 /* Outfit-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1F46B49CB97813B453BA824A /* Outfit-Medium.ttf */; };
+		2A2BC059E80A2166CA73189D /* Core.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35FF8D357A04F758E6A5F861 /* Core.swift */; };
+		33A53172B2EC23F2E2F37349 /* FlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 008FFAEEEC057BF02F639FF3 /* FlowTests.swift */; };
+		48B357F62532E27197233129 /* Outfit-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FD790AE27B7D62BC39E738B2 /* Outfit-Regular.ttf */; };
+		92A5CF5D9F8ED3A340269799 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C837F368C7D179902B05A157 /* Foundation.framework */; };
+		964947C9BF54068EB242F5DE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 150F87EFAA228370D819ECCE /* Assets.xcassets */; };
+		BD1D4040340B98E70F6522E7 /* Screens.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDACDD5E9E4B66DA6EB8D782 /* Screens.swift */; };
+		C8F8FE112EFB1D5F9EE6D87A /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01FE371E3CBDB9E1C8AD8B24 /* Model.swift */; };
+		F2B469378DD0B479BBB3FDA6 /* Page.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD22B5E31FA628E0A3D941A9 /* Page.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CCE3ED1E62C398229C13EFEB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8DAA7750B56D321E6A661986 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 361FEC492786F6B2DFEE1683;
+			remoteInfo = RideSwitch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		008FFAEEEC057BF02F639FF3 /* FlowTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FlowTests.swift; sourceTree = "<group>"; };
+		01FE371E3CBDB9E1C8AD8B24 /* Model.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
+		150F87EFAA228370D819ECCE /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1F46B49CB97813B453BA824A /* Outfit-Medium.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "Outfit-Medium.ttf"; path = "Fonts/Outfit-Medium.ttf"; sourceTree = "<group>"; };
+		20944BA142845C35B6797BD3 /* Look.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Look.swift; sourceTree = "<group>"; };
+		35FF8D357A04F758E6A5F861 /* Core.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Core.swift; sourceTree = "<group>"; };
+		8AFBEC7027843346A50F0398 /* outfit-license.txt */ = {isa = PBXFileReference; includeInIndex = 1; name = "outfit-license.txt"; path = "Fonts/outfit-license.txt"; sourceTree = "<group>"; };
+		A58DEEB4250C440FCB518A0E /* UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BD22B5E31FA628E0A3D941A9 /* Page.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Page.swift; sourceTree = "<group>"; };
+		C837F368C7D179902B05A157 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		CDACDD5E9E4B66DA6EB8D782 /* Screens.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Screens.swift; sourceTree = "<group>"; };
+		D20284E81AFF68A05B916127 /* RideSwitch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RideSwitch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FD790AE27B7D62BC39E738B2 /* Outfit-Regular.ttf */ = {isa = PBXFileReference; includeInIndex = 1; name = "Outfit-Regular.ttf"; path = "Fonts/Outfit-Regular.ttf"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8E91ED94E68771BFBF0EFC43 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				104DA8D0EADA4937213ED6BA /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F93D4831DBFED2364655AAB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92A5CF5D9F8ED3A340269799 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1A99BEC688B007EC12EF6719 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D20284E81AFF68A05B916127 /* RideSwitch.app */,
+				A58DEEB4250C440FCB518A0E /* UITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		52901E99EC37719404915493 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				55B59027048F120BF104C6F5 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		55B59027048F120BF104C6F5 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				C837F368C7D179902B05A157 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		8193904F93355FB62150FE7C = {
+			isa = PBXGroup;
+			children = (
+				1A99BEC688B007EC12EF6719 /* Products */,
+				52901E99EC37719404915493 /* Frameworks */,
+				F1597BB0AEA1C19E5FC76D72 /* RideSwitch */,
+				B2CA8B307B4B363D74DC5767 /* UITests */,
+			);
+			sourceTree = "<group>";
+		};
+		B2CA8B307B4B363D74DC5767 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				008FFAEEEC057BF02F639FF3 /* FlowTests.swift */,
+			);
+			name = UITests;
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		F1597BB0AEA1C19E5FC76D72 /* RideSwitch */ = {
+			isa = PBXGroup;
+			children = (
+				35FF8D357A04F758E6A5F861 /* Core.swift */,
+				20944BA142845C35B6797BD3 /* Look.swift */,
+				01FE371E3CBDB9E1C8AD8B24 /* Model.swift */,
+				BD22B5E31FA628E0A3D941A9 /* Page.swift */,
+				CDACDD5E9E4B66DA6EB8D782 /* Screens.swift */,
+				150F87EFAA228370D819ECCE /* Assets.xcassets */,
+				1F46B49CB97813B453BA824A /* Outfit-Medium.ttf */,
+				FD790AE27B7D62BC39E738B2 /* Outfit-Regular.ttf */,
+				8AFBEC7027843346A50F0398 /* outfit-license.txt */,
+			);
+			name = RideSwitch;
+			path = RideSwitch;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		34F4606106A75365B47CCA19 /* UITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E6CF5752AB39A678F507B85 /* Build configuration list for PBXNativeTarget "UITests" */;
+			buildPhases = (
+				55C607354A1468DC1E4445DD /* Sources */,
+				8F93D4831DBFED2364655AAB /* Frameworks */,
+				D457744E5108B614EA8662B8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				62A4EF58D2D1EE7A558DF385 /* PBXTargetDependency */,
+			);
+			name = UITests;
+			productName = UITests;
+			productReference = A58DEEB4250C440FCB518A0E /* UITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		361FEC492786F6B2DFEE1683 /* RideSwitch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 31CA5EFC6BD70CB583735CCE /* Build configuration list for PBXNativeTarget "RideSwitch" */;
+			buildPhases = (
+				0631784916A4AA0EB7584DEE /* Sources */,
+				8E91ED94E68771BFBF0EFC43 /* Frameworks */,
+				9F4F9AC2C9D37FBCB7992214 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RideSwitch;
+			productName = RideSwitch;
+			productReference = D20284E81AFF68A05B916127 /* RideSwitch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8DAA7750B56D321E6A661986 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 3D631B5C029BA2F7606A797D /* Build configuration list for PBXProject "RideSwitch" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 8193904F93355FB62150FE7C;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 1A99BEC688B007EC12EF6719 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				361FEC492786F6B2DFEE1683 /* RideSwitch */,
+				34F4606106A75365B47CCA19 /* UITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9F4F9AC2C9D37FBCB7992214 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				964947C9BF54068EB242F5DE /* Assets.xcassets in Resources */,
+				242C8F50A187C8592E2DF7E0 /* Outfit-Medium.ttf in Resources */,
+				48B357F62532E27197233129 /* Outfit-Regular.ttf in Resources */,
+				1BD8E4A3A3BAFE38EDD8BFDB /* outfit-license.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D457744E5108B614EA8662B8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0631784916A4AA0EB7584DEE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2A2BC059E80A2166CA73189D /* Core.swift in Sources */,
+				1CA2AD5ED1A4799AA53194EA /* Look.swift in Sources */,
+				C8F8FE112EFB1D5F9EE6D87A /* Model.swift in Sources */,
+				F2B469378DD0B479BBB3FDA6 /* Page.swift in Sources */,
+				BD1D4040340B98E70F6522E7 /* Screens.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		55C607354A1468DC1E4445DD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				33A53172B2EC23F2E2F37349 /* FlowTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		62A4EF58D2D1EE7A558DF385 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = RideSwitch;
+			target = 361FEC492786F6B2DFEE1683 /* RideSwitch */;
+			targetProxy = CCE3ED1E62C398229C13EFEB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		005A85CC49635E3ADE389887 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		05C0FD39C66F95B52075BDAF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4D35054FA216FCE3402D8FD8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = app.rideswitch.trial.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = RideSwitch;
+			};
+			name = Debug;
+		};
+		4DAA13924FC50A17492179EC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = RideSwitch;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Used to fill in your pickup place when you leave it empty, and by Uber's and Ola's pages if you ask them to find you.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = app.rideswitch.trial;
+				PRODUCT_NAME = RideSwitch;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A5BB2EFE6CADCFAA9F179977 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = app.rideswitch.trial.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = RideSwitch;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E1011662F1D555665C2FFE28 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = RideSwitch;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Used to fill in your pickup place when you leave it empty, and by Uber's and Ola's pages if you ask them to find you.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = app.rideswitch.trial;
+				PRODUCT_NAME = RideSwitch;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		31CA5EFC6BD70CB583735CCE /* Build configuration list for PBXNativeTarget "RideSwitch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4DAA13924FC50A17492179EC /* Release */,
+				E1011662F1D555665C2FFE28 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3D631B5C029BA2F7606A797D /* Build configuration list for PBXProject "RideSwitch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				05C0FD39C66F95B52075BDAF /* Debug */,
+				005A85CC49635E3ADE389887 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6E6CF5752AB39A678F507B85 /* Build configuration list for PBXNativeTarget "UITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A5BB2EFE6CADCFAA9F179977 /* Release */,
+				4D35054FA216FCE3402D8FD8 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8DAA7750B56D321E6A661986 /* Project object */;
+}
