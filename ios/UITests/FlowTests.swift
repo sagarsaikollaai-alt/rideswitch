@@ -4,7 +4,11 @@ import XCTest
 final class FlowTests: XCTestCase {
     var app: XCUIApplication!
     @MainActor private func shot(_ n: String) { let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = n; a.lifetime = .keepAlways; add(a) }
-    @MainActor private func press(_ s: String, wait: Double = 15, file: StaticString = #filePath, line: UInt = #line) { let b = app.buttons[s].firstMatch; XCTAssert(b.waitForExistence(timeout: wait), "no button: " + s, file: file, line: line); if b.exists { b.tap() } }
+    @MainActor private func press(_ s: String, wait: Double = 15, file: StaticString = #filePath, line: UInt = #line) { let b = app.buttons[s].firstMatch; XCTAssert(b.waitForExistence(timeout: wait), "no button: " + s, file: file, line: line); guard b.exists else { return }
+        for _ in 0..<10 where !b.isHittable { usleep(500_000) }
+        // While a web page is busy, the test robot cannot always look a button up. Then touch its place on the screen, as a finger would. The next check shows whether it worked.
+        if !b.isHittable && app.frame.contains(b.frame) { b.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() } else { b.tap() }
+    }
     @MainActor private func sees(_ s: String, wait: Double = 15, file: StaticString = #filePath, line: UInt = #line) { XCTAssert(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", s)).firstMatch.waitForExistence(timeout: wait), "not shown: " + s, file: file, line: line) }
 
     @MainActor func testWholeTrip() {
