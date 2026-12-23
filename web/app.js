@@ -45,7 +45,7 @@ const screens = {
         <button class="card tile white" data-do="tab:rides"><span class="pill gold">Last ride</span><b>${e ? e.result === "switched" ? "Switched" : e.result === "accepted" ? names[e.service] : "Left" : "None yet"}</b><span>${e ? e.result === "switched" ? title(e) : "Waited " + clock(e.seconds) : "Your rides show here"}</span></button></div>`
       : `<div class="card lilac"><span class="pill">How it works</span><h2 style="font-size:20px;margin-top:14px">See both prices. Book one.<br>Nobody coming? Switch.</h2></div>`}
       ${desktop ? "" : `<div class="fine"><button data-do="get" style="text-decoration:underline;font-weight:500">Get the app</button></div>`}
-      <p class="fine">Test version. Not made by or connected with Uber or Ola.<br>Place search by <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>, data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+      <p class="fine">Test version. Not made by or connected with Uber or Ola.<br>Place search © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
     </div>`;
   },
   choose() {
@@ -185,16 +185,20 @@ function tick() { if (flow.on === null) return; if (flow.tick(now(), !!ask)) { a
 const whereIAm = () => new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => ok({ name: here, lat: p.coords.latitude, lng: p.coords.longitude }),
   e => no(new Error(e.code === 1 ? "Location is off for this site. Type your pickup place instead." : "Could not find your location. Type your pickup place.")), { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 })
   : no(new Error("Type your pickup place.")));
+const getJson = async (url, ms) => { const r = await fetch(url, { signal: AbortSignal.timeout(ms) }); if (!r.ok) throw new Error(r.status); return r.json(); };
+// Two free map searches over the same OpenStreetMap data. The second is only asked when the first does not answer or finds nothing.
+const finders = [
+  async q => (await getJson(`https://photon.komoot.io/api/?limit=10&lang=en&bbox=68,6,97.5,37.1&q=${q}`, 7000)).features.filter(f => f.properties.countrycode === "IN").map(({ properties: p, geometry: g }) =>
+    ({ name: [...new Set([p.name, [p.housenumber, p.street].filter(Boolean).join(" "), p.locality, p.district, p.city || p.county, p.state, p.postcode].filter(Boolean))].join(", "), lat: g.coordinates[1], lng: g.coordinates[0] })),
+  async q => (await getJson(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=in&accept-language=en&q=${q}`, 10000)).map(p => ({ name: p.display_name.split(", ").filter((x, i) => !i || !/^India$| mandal$|Municipal Corporation|^Ward \d/.test(x)).join(", "), lat: +p.lat, lng: +p.lon }))
+];
 async function place(words, id) {
-  let list;
-  try {
-    const r = await fetch(`https://photon.komoot.io/api/?limit=10&lang=en&bbox=68,6,97.5,37.1&q=${encodeURIComponent(words)}`, { signal: AbortSignal.timeout(15000), referrerPolicy: "no-referrer" });
-    if (!r.ok) throw 0; list = (await r.json()).features;
-  } catch { throw new Error("Could not search for places. Check your internet and try again."); }
-  const seen = new Set(), found = list.filter(f => f.properties.countrycode === "IN").map(f => {
-    const p = f.properties, name = [...new Set([p.name, [p.housenumber, p.street].filter(Boolean).join(" "), p.locality, p.district, p.city, p.state, p.postcode].filter(Boolean))].join(", ");
-    return { name, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] };
-  }).filter(p => p.name && !seen.has(p.name) && seen.add(p.name)).slice(0, 4);
+  let found = [], answered = false;
+  for (const f of finders) {
+    if (found.length) break;
+    try { const seen = new Set(); found = (await f(encodeURIComponent(words))).filter(p => p.name && !seen.has(p.name) && seen.add(p.name)).slice(0, 4); answered = true; } catch { /* try the next one */ }
+  }
+  if (!answered) throw new Error("Could not search for places. Check your internet and try again.");
   if (id !== search) return null;
   if (!found.length) throw new Error(`Could not find "${words}". Add the area and city.`);
   const i = await question({ title: `Which "${words}"?`, choices: [...found.map(p => p.name), "None of these"] });
@@ -221,7 +225,7 @@ function opened(a, b) {
 
 const about = `RideSwitch is not made by or connected with Uber or Ola. You sign in, book and pay on their own web pages. This app does not read those pages.
 
-Your last trip and your wait times stay on this device. The places you type are sent to Photon, a free map search, to find them. The places you choose are sent to Uber and Ola to fill in your trip.`;
+Your last trip and your wait times stay on this device. The places you type are sent to a free map search (Photon or OpenStreetMap) to find them. The places you choose are sent to Uber and Ola to fill in your trip.`;
 const does = {
   here() { from = ""; to = $("#to").value; status = "Pickup will be where you are now."; draw(); },
   find: () => begin(false), again: () => begin(true),

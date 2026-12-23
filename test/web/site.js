@@ -9,6 +9,8 @@ const spot = (name, city, lat, lng, cc = "IN") => ({ geometry: { coordinates: [l
     const c = await browser.newContext({ viewport: size, deviceScaleFactor: kind === "phone" ? 2 : 1, geolocation: { latitude: 17.3217, longitude: 78.529 }, permissions: ["geolocation", "notifications", "clipboard-read", "clipboard-write"] });
     let offline = false; const asked = [];
     await c.route("https://photon.komoot.io/**", r => { const q = new URL(r.request().url()).searchParams.get("q"); asked.push(q); return offline ? r.abort() : r.fulfill({ json: { features: q === "zzz" ? [] : [spot(q, "Hyderabad", 17.385, 78.4867), spot(q, "Kodagu", 12.4, 75.7), spot("Elsewhere", "Paris", 48, 2, "FR")] }, headers: { "access-control-allow-origin": "*" } }); });
+    let backup = false;
+    await c.route("https://nominatim.openstreetmap.org/**", r => backup ? r.fulfill({ json: [{ display_name: "Backup Koti, Hyderabad, India", lat: "17.385", lon: "78.4867" }], headers: { "access-control-allow-origin": "*" } }) : offline ? r.abort() : r.fulfill({ json: [], headers: { "access-control-allow-origin": "*" } }));
     await c.route(/uber\.com|olacabs\.com/, r => r.fulfill({ contentType: "text/html", body: "<h1>stand-in</h1>" }));
     const p = await c.newPage(), errors = []; p.on("pageerror", e => errors.push(e.message)); p.on("console", m => { if (m.type() === "error" && !/ERR_FAILED/.test(m.text())) errors.push(m.text()); });
     const press = n => p.getByRole("button", { name: n, exact: true }).click(), sees = t => p.getByText(t, { exact: false }).first().waitFor({ timeout: 6000 });
@@ -16,7 +18,7 @@ const spot = (name, city, lat, lng, cc = "IN") => ({ geometry: { coordinates: [l
     await p.goto(base + "?wait=3"); await sees("Where"); await shot("1-home");
     await press("Find a ride"); await sees("Enter a trip first."); await press("Find my ride"); await sees("Enter where you want to go.");
     await p.locator("#to").fill("zzz"); await press("Find my ride"); await sees('Could not find "zzz"');
-    offline = true; await p.locator("#to").fill("Koti"); await press("Find my ride"); await sees("Could not search"); offline = false;
+    offline = true; await p.locator("#to").fill("Koti"); await press("Find my ride"); await sees("Could not search"); backup = true; await press("Find my ride"); await p.getByRole("button", { name: "Backup Koti, Hyderabad", exact: true }).waitFor(); await p.keyboard.press("Escape"); offline = backup = false;
     await p.locator("#to").fill("Koti <b>"); await p.locator("#to").press("Enter"); await sees('Which "Koti <b>"?'); await shot("2-which"); assert.equal(await p.getByText("Paris").count(), 0); await p.keyboard.press("Escape");
     await p.locator("#from").fill("Meerpet"); await p.locator("#to").fill("Koti"); await press("Find my ride"); await sees('Which "Meerpet"?'); await p.locator(".sheet button").first().click(); await sees('Which "Koti"?'); await p.locator(".sheet button").first().click();
     await sees("Meerpet to Koti"); await shot("3-choose");
