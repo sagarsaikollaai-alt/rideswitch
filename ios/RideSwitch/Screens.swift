@@ -101,7 +101,7 @@ struct Home: View {
     private var hero: some View {
         let w = fit.small ? 124 : min(200, (fit.width - 40) * 0.53)
         return VStack(alignment: .leading, spacing: 4) {
-            Text(fit.small ? "Where to?" : "Where\nto?").face(fit.small ? 32 : 42, true).foregroundStyle(.white).accessibilityAddTraits(.isHeader)
+            Text(fit.small ? "Where to?" : "Where\nto?").face(fit.small ? 32 : 42, true).foregroundStyle(.white).fixedSize(horizontal: true, vertical: true).accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
             Text(fit.small ? "No captain?\nMove to the next app." : "No captain on one app?\nMove to the next.").face(fit.small ? 14 : 16).foregroundStyle(Color.mist)
         }

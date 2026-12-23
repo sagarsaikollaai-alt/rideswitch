@@ -3,7 +3,7 @@ var bad = 0
 func ok(_ n: String, _ v: Bool) { print((v ? "ok   " : "FAIL ") + n); if !v { bad += 1 } }
 let a = Place(name: "Meerpet, Hyderabad & more", lat: 17.3, lng: 78.5), b = Place(name: "కోటి", lat: 17.38, lng: 78.48)
 let u = Links.trip(0, from: a, to: b).absoluteString, o = Links.trip(1, from: a, to: b).absoluteString
-ok("Uber link", u.hasPrefix("https://m.uber.com/?action=setPickup&pickup%5Blatitude%5D=17.3&") && u.contains("dropoff%5Blongitude%5D=78.48") && u.contains("Hyderabad%20%26%20more"))
+ok("Uber link", u.hasPrefix("https://m.uber.com/looking?pickup=%7B%22") && u.contains("&drop%5B0%5D=%7B%22") && u.contains("%22latitude%22%3A17.3") && u.contains("%22longitude%22%3A78.48") && u.contains("Hyderabad%20%26%20more"))
 ok("Ola link", o == "https://book.olacabs.com/?lat=17.3&lng=78.5&drop_lat=17.38&drop_lng=78.48")
 for s in ["intent://x", "uber://?a", "olacabs://x", "itms-apps://x", "http://m.uber.com", "file:///etc", "javascript:1", "data:text/html,x"] { ok("blocked " + s, Links.route(URL(string: s)) == .block) }
 ok("nothing is blocked too", Links.route(nil) == .block); ok("web stays", Links.route(URL(string: "HTTPS://auth.uber.com/v2")) == .stay)

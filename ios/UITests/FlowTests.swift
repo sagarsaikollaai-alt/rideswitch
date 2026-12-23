@@ -5,7 +5,7 @@ final class FlowTests: XCTestCase {
     var app: XCUIApplication!
     @MainActor private func shot(_ n: String) { let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = n; a.lifetime = .keepAlways; add(a) }
     @MainActor private func press(_ s: String, wait: Double = 15, file: StaticString = #filePath, line: UInt = #line) { let b = app.buttons[s].firstMatch; XCTAssert(b.waitForExistence(timeout: wait), "no button: " + s, file: file, line: line); if b.exists { b.tap() } }
-    @MainActor private func sees(_ s: String, file: StaticString = #filePath, line: UInt = #line) { XCTAssert(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", s)).firstMatch.waitForExistence(timeout: 15), "not shown: " + s, file: file, line: line) }
+    @MainActor private func sees(_ s: String, wait: Double = 15, file: StaticString = #filePath, line: UInt = #line) { XCTAssert(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", s)).firstMatch.waitForExistence(timeout: wait), "not shown: " + s, file: file, line: line) }
 
     @MainActor func testWholeTrip() {
         continueAfterFailure = false
@@ -16,7 +16,7 @@ final class FlowTests: XCTestCase {
         press("Find a ride"); sees("Enter a trip first."); press("Find my ride"); sees("Enter where you want to go.")
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Go again'")).firstMatch.tap(); sees("Trip sent to both"); shot("2-choose")
         press("open-Ola"); sees("book.olacabs.com"); sleep(12); shot("3-ola")
-        press("tab-Uber"); sees("m.uber.com"); sleep(5); shot("4-uber")
+        press("tab-Uber"); sees("m.uber.com"); sees("Choose a ride", wait: 40); shot("4-uber")
         press("More"); XCTAssert(app.buttons["Copy drop address"].waitForExistence(timeout: 5)); shot("5-more"); press("Copy drop address")
         press("I requested a ride"); sees("I'll buzz you at"); shot("6-waiting")
         press("See Uber's page"); sees("Waiting on Uber"); press("Back")

@@ -15,12 +15,15 @@ enum Links {
     enum Route { case stay, outside, block }
 
     static func trip(_ service: Int, from: Place, to: Place) -> URL {
-        if service == 0 { return URL(string: "https://m.uber.com/?action=setPickup" + uber("pickup", from) + uber("dropoff", to))! }
+        if service == 0 { return URL(string: "https://m.uber.com/looking?pickup=" + uber(from) + "&drop%5B0%5D=" + uber(to))! }
         return URL(string: "https://book.olacabs.com/?lat=\(from.lat)&lng=\(from.lng)&drop_lat=\(to.lat)&drop_lng=\(to.lng)")!
     }
-    private static func uber(_ key: String, _ p: Place) -> String {
-        [("latitude", "\(p.lat)"), ("longitude", "\(p.lng)"), ("nickname", p.name), ("formatted_address", p.name)]
-            .map { "&" + encode("\(key)[\($0.0)]") + "=" + encode($0.1) }.joined()
+    private struct UberPlace: Encodable { var addressLine1, addressLine2: String; var latitude, longitude: Double }
+    /// Uber reads each place as a small piece of JSON.
+    private static func uber(_ p: Place) -> String {
+        let rest = p.name.dropFirst(p.area.count).drop { $0 == "," || $0 == " " }
+        let json = try? JSONEncoder().encode(UberPlace(addressLine1: p.area, addressLine2: String(rest), latitude: p.lat, longitude: p.lng))
+        return encode(json.map { String(decoding: $0, as: UTF8.self) } ?? "")
     }
     private static let plain = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._")
     private static func encode(_ s: String) -> String { s.addingPercentEncoding(withAllowedCharacters: plain) ?? "" }

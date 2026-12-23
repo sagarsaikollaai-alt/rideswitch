@@ -6,8 +6,9 @@
 
   function trip(service, from, to) {
     if (service === 1) return `https://book.olacabs.com/?lat=${from.lat}&lng=${from.lng}&drop_lat=${to.lat}&drop_lng=${to.lng}`;
-    const part = (key, p) => [["latitude", p.lat], ["longitude", p.lng], ["nickname", p.name], ["formatted_address", p.name]].map(([k, v]) => "&" + enc(`${key}[${k}]`) + "=" + enc(v)).join("");
-    return "https://m.uber.com/?action=setPickup" + part("pickup", from) + part("dropoff", to);
+    // Uber reads each place as a small piece of JSON.
+    const uber = p => enc(JSON.stringify({ addressLine1: area(p), addressLine2: p.name.split(",").slice(1).join(",").trim(), latitude: p.lat, longitude: p.lng }));
+    return `https://m.uber.com/looking?pickup=${uber(from)}&drop%5B0%5D=${uber(to)}`;
   }
   const clock = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
   const title = e => e.result === "accepted" ? names[e.service] + " accepted" : e.result === "switched" ? names[e.service] + " to " + names[1 - e.service] : "Left " + names[e.service];

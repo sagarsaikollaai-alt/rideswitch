@@ -15,7 +15,7 @@ const out = process.argv[2], dir = path.join(__dirname, "../../desktop"), wait =
   await sees("Uber and Ola will open here"); await shot("1-home");
   await p.locator("#to").fill("Koti"); await press("Find my ride"); await sees("Enter your pickup place.");
   await p.locator("#from").fill("Meerpet"); await p.locator("#to").fill("Koti"); await press("Find my ride"); await sees('Which "Meerpet"?'); await p.locator(".sheet button").first().click(); await sees('Which "Koti"?'); await p.locator(".sheet button").first().click();
-  await sees("Meerpet to Koti"); await wait(12000); await shot("2-choose");
+  await sees("Meerpet to Koti"); await wait(process.env.CI ? 12000 : 20000); await shot("2-choose");
   let v = await views(); console.log(v.map(x => [x.on, x.width, x.url.slice(0, 60)].join(" ")).join("\n")); assert(v.length === 2 && v.every(x => x.on && /uber|ola/.test(x.url)));
   await p.locator('[data-do="pick:0"]').click(); await press("I requested a ride"); await sees("I'll buzz you at"); await shot("3-waiting"); await sees("Go and cancel on Uber"); await press("Go and cancel on Uber"); await press("Switch to Ola"); await press("Cancelled, open Ola"); await sees("Book on Ola"); await shot("4-ola");
   await press("I requested a ride"); await press("Captain accepted"); await press("Ride done"); await press("Sign out of Uber and Ola here"); await press("Sign out"); await sees("Signed out in this app."); await p.waitForTimeout(500); v = await views(); await shot("5-signed-out"); assert(v.every(x => x.url === "about:blank"));

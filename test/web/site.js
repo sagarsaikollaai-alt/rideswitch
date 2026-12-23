@@ -22,7 +22,7 @@ const spot = (name, city, lat, lng, cc = "IN") => ({ geometry: { coordinates: [l
     await p.locator("#to").fill("Koti <b>"); await p.locator("#to").press("Enter"); await sees('Which "Koti <b>"?'); await shot("2-which"); assert.equal(await p.getByText("Paris").count(), 0); await p.keyboard.press("Escape");
     await p.locator("#from").fill("Meerpet"); await p.locator("#to").fill("Koti"); await press("Find my ride"); await sees('Which "Meerpet"?'); await p.locator(".sheet button").first().click(); await sees('Which "Koti"?'); await p.locator(".sheet button").first().click();
     await sees("Meerpet to Koti"); await shot("3-choose");
-    let [uber] = await Promise.all([c.waitForEvent("page"), p.locator('[data-do="pick:0"]').click()]); await uber.waitForLoadState(); assert(uber.url().startsWith("https://m.uber.com/?action=setPickup")); await p.bringToFront(); await shot("4-book");
+    let [uber] = await Promise.all([c.waitForEvent("page"), p.locator('[data-do="pick:0"]').click()]); await uber.waitForLoadState(); assert(uber.url().startsWith("https://m.uber.com/looking?pickup=%7B%22addressLine1%22")); await p.bringToFront(); await shot("4-book");
     await press("I requested a ride"); await sees("I'll buzz you at 0:03"); await shot("5-waiting"); await p.reload(); await sees("I'll buzz you at 0:03"); await sees("Go and cancel on Uber"); await shot("6-switch");
     await press("Go and cancel on Uber"); await sees("Cancel on that page"); await press("Switch to Ola");
     const [ola] = await Promise.all([c.waitForEvent("page"), press("Cancelled, open Ola")]); await ola.waitForLoadState(); assert(ola.url().startsWith("https://book.olacabs.com/?lat=17.385")); await p.bringToFront();

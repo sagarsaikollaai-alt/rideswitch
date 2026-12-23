@@ -7,6 +7,7 @@ It does not read, change or fill in those pages, collect prices, or store logins
 ## Website, Mac and Windows
 
 - `web/` is plain HTML, CSS and JavaScript with no libraries. It is also an installable web app. GitHub Pages serves it at https://sagarsaikollaai-alt.github.io/rideswitch/
+- Uber fills in the trip only from its `m.uber.com/looking` link with `pickup` and `drop[0]` as JSON (checked on the real page). The older `action=setPickup` link opens with empty boxes.
 - Uber and Ola both refuse to be shown inside another website, so the website opens each in its own tab and keeps the clock. The wait is saved, so closing the tab does not lose it.
 - `desktop/` is an Electron window around the same screens, with the two real pages beside them. They run in a sandbox with no access to the computer. Run it with `cd desktop && npm install && npm start`.
 - Places come from Photon, and from OpenStreetMap's Nominatim when Photon does not answer. Both are free shared services for light use. Move to a paid or own server before a public launch.

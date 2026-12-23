@@ -14,13 +14,15 @@ final class Links {
     }
 
     static String trip(int service, Place from, Place to) {
-        if (service == 0) return "https://m.uber.com/?action=setPickup" + uber("pickup", from) + uber("dropoff", to);
+        if (service == 0) return "https://m.uber.com/looking?pickup=" + uber(from) + "&drop%5B0%5D=" + uber(to);
         return "https://book.olacabs.com/?lat=" + from.lat + "&lng=" + from.lng + "&drop_lat=" + to.lat + "&drop_lng=" + to.lng;
     }
-    private static String uber(String key, Place p) {
-        return "&" + enc(key + "[latitude]") + "=" + p.lat + "&" + enc(key + "[longitude]") + "=" + p.lng
-            + "&" + enc(key + "[nickname]") + "=" + enc(p.name) + "&" + enc(key + "[formatted_address]") + "=" + enc(p.name);
+    /** Uber reads each place as a small piece of JSON. */
+    private static String uber(Place p) {
+        int c = p.name.indexOf(','); String a = c < 0 ? p.name : p.name.substring(0, c), b = c < 0 ? "" : p.name.substring(c + 1).trim();
+        return enc("{\"addressLine1\":" + quote(a) + ",\"addressLine2\":" + quote(b) + ",\"latitude\":" + p.lat + ",\"longitude\":" + p.lng + "}");
     }
+    private static String quote(String s) { return "\"" + s.replaceAll("\\p{Cntrl}", " ").replace("\\", "\\\\").replace("\"", "\\\"") + "\""; }
     private static String enc(String s) {
         try { return URLEncoder.encode(s, "UTF-8").replace("+", "%20"); } catch (UnsupportedEncodingException e) { throw new AssertionError(e); }
     }

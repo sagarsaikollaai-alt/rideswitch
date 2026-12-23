@@ -1,7 +1,7 @@
 // node test/web/logic.js
 const assert = require("assert"), { trip, clock, title, Flow } = require("../../web/core.js");
 const a = { name: "Meerpet, Hyderabad & co", lat: 17.3217, lng: 78.529 }, b = { name: "Koti", lat: 17.385, lng: 78.4867 };
-const u = new URL(trip(0, a, b)); assert.equal(u.host, "m.uber.com"); assert.equal(u.searchParams.get("pickup[formatted_address]"), a.name); assert.equal(u.searchParams.get("dropoff[latitude]"), "17.385");
+const u = new URL(trip(0, a, b)); assert.equal(u.host, "m.uber.com"); assert.deepEqual(JSON.parse(u.searchParams.get("pickup")), { addressLine1: "Meerpet", addressLine2: "Hyderabad & co", latitude: 17.3217, longitude: 78.529 }); assert.equal(JSON.parse(u.searchParams.get("drop[0]")).addressLine1, "Koti");
 assert.equal(trip(1, a, b), "https://book.olacabs.com/?lat=17.3217&lng=78.529&drop_lat=17.385&drop_lng=78.4867");
 assert.equal(clock(0) + clock(65) + clock(600), "0:001:0510:00");
 let f = new Flow(null, 60);

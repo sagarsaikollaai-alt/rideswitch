@@ -5,7 +5,7 @@ public class LogicTest {
     public static void main(String[] x) {
         Links.Place a = new Links.Place("Meerpet, Hyderabad & more", 17.3, 78.5), b = new Links.Place("కోటి", 17.38, 78.48);
         String u = Links.trip(0, a, b), o = Links.trip(1, a, b);
-        ok("Uber link", u.startsWith("https://m.uber.com/?action=setPickup&pickup%5Blatitude%5D=17.3&") && u.contains("dropoff%5Blongitude%5D=78.48") && u.contains("Hyderabad%20%26%20more") && !u.contains(" "));
+        ok("Uber link", u.startsWith("https://m.uber.com/looking?pickup=%7B%22addressLine1%22%3A%22") && u.contains("&drop%5B0%5D=%7B") && u.contains("%22latitude%22%3A17.3%2C") && u.contains("%22longitude%22%3A78.48") && u.contains("Hyderabad%20%26%20more") && !u.contains(" "));
         ok("Ola link", o.equals("https://book.olacabs.com/?lat=17.3&lng=78.5&drop_lat=17.38&drop_lng=78.48"));
         ok("both links are valid", java.net.URI.create(u) != null && java.net.URI.create(o) != null);
         for (String s : new String[]{"intent://x#Intent;end", "uber://?a", "olacabs://x", "market://details", "http://m.uber.com", "file:///etc", "javascript:1", "data:text/html,x", null}) ok("blocked " + s, Links.route(s) == Links.BLOCK);
