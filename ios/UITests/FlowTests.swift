@@ -4,13 +4,13 @@ import XCTest
 final class FlowTests: XCTestCase {
     var app: XCUIApplication!
     @MainActor private func shot(_ n: String) { let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); a.name = n; a.lifetime = .keepAlways; add(a) }
-    @MainActor private func press(_ s: String, file: StaticString = #filePath, line: UInt = #line) { let b = app.buttons[s].firstMatch; XCTAssert(b.waitForExistence(timeout: 15), "no button: " + s, file: file, line: line); if b.exists { b.tap() } }
+    @MainActor private func press(_ s: String, wait: Double = 15, file: StaticString = #filePath, line: UInt = #line) { let b = app.buttons[s].firstMatch; XCTAssert(b.waitForExistence(timeout: wait), "no button: " + s, file: file, line: line); if b.exists { b.tap() } }
     @MainActor private func sees(_ s: String, file: StaticString = #filePath, line: UInt = #line) { XCTAssert(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", s)).firstMatch.waitForExistence(timeout: 15), "not shown: " + s, file: file, line: line) }
 
     @MainActor func testWholeTrip() {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-tripFrom", "Meerpet, Hyderabad", "-tripTo", "Koti, Hyderabad", "-tripAt", "17.3217,78.529,17.385,78.4867", "-waitLimit", "8"]
+        app.launchArguments = ["-tripFrom", "Meerpet, Hyderabad", "-tripTo", "Koti, Hyderabad", "-tripAt", "17.3217,78.529,17.385,78.4867", "-waitLimit", "40"]
         app.launch()
         sees("Test version"); shot("1-home")
         press("Find a ride"); sees("Enter a trip first."); press("Find my ride"); sees("Enter where you want to go.")
@@ -20,7 +20,7 @@ final class FlowTests: XCTestCase {
         press("More"); XCTAssert(app.buttons["Copy drop address"].waitForExistence(timeout: 5)); shot("5-more"); press("Copy drop address")
         press("I requested a ride"); sees("I'll buzz you at"); shot("6-waiting")
         press("See Uber's page"); sees("Waiting on Uber"); press("Back")
-        press("Go and cancel on Uber"); sees("Cancel on this page"); press("Switch to Ola"); shot("7-switch")
+        press("Go and cancel on Uber", wait: 60); sees("Cancel on this page"); press("Switch to Ola"); shot("7-switch")
         press("Cancelled, open Ola"); press("I requested a ride"); press("Captain accepted"); sees("Follow your captain on Ola"); press("Ride done")
         sees("Uber to Ola"); sees("Ola accepted"); shot("8-rides")
         press("About this test version"); sees("not made by or connected"); press("Close"); press("Home"); sees("Waited"); shot("9-home-again")

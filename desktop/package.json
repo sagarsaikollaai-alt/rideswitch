@@ -4,7 +4,7 @@
   "scripts": { "start": "electron .", "copy": "node -e \"require('fs').cpSync('../web','web',{recursive:true,filter:f=>!f.endsWith('.apk')})\"", "prestart": "npm run copy", "dist": "npm run copy && electron-builder --publish never" },
   "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0" },
   "build": {
-    "appId": "app.rideswitch.trial", "files": ["main.js", "preload.js", "web/**"], "icon": "icon.png", "electronLanguages": ["en", "en-US", "en-GB"],
+    "appId": "app.rideswitch.trial", "publish": null, "files": ["main.js", "preload.js", "web/**"], "icon": "icon.png", "electronLanguages": ["en", "en-US", "en-GB"],
     "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "artifactName": "RideSwitch-Windows.exe" },
     "nsis": { "oneClick": true, "perMachine": false },
     "mac": { "target": [{ "target": "dmg", "arch": ["universal"] }], "artifactName": "RideSwitch-Mac.dmg", "category": "public.app-category.travel", "identity": "-", "hardenedRuntime": false },
