@@ -1,7 +1,7 @@
 {
   "name": "rideswitch", "productName": "RideSwitch", "version": "0.2.0", "private": true,
   "description": "No captain on one app? Move to the next.", "author": "RideSwitch", "main": "main.js",
-  "scripts": { "start": "electron .", "copy": "node -e \"require('fs').cpSync('../web','web',{recursive:true})\"", "prestart": "npm run copy", "dist": "npm run copy && electron-builder --publish never" },
+  "scripts": { "start": "electron .", "copy": "node -e \"require('fs').cpSync('../web','web',{recursive:true,filter:f=>!f.endsWith('.apk')})\"", "prestart": "npm run copy", "dist": "npm run copy && electron-builder --publish never" },
   "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0" },
   "build": {
     "appId": "app.rideswitch.trial", "files": ["main.js", "preload.js", "web/**"], "icon": "icon.png", "electronLanguages": ["en", "en-US", "en-GB"],

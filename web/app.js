@@ -4,7 +4,7 @@
 // The computer app gives us window.rideswitch and shows the two pages beside these screens. We never read or change those pages.
 const { names, here, area, trip, clock, title, Flow } = Core;
 const desktop = window.rideswitch, $ = s => document.querySelector(s), now = () => Date.now() / 1000;
-const files = "https://github.com/sagarsaikollaai-alt/rideswitch/releases/download/test/";
+const files = "https://github.com/sagarsaikollaai-alt/rideswitch/releases/download/test/", published = false; // true once the Mac and Windows installers are on that page
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window: the app still works, it just forgets */ } }
@@ -122,11 +122,11 @@ function side() {
   if (!desktop || !flow.hasTrip) {
     if (el.dataset.kind !== "get") {
       el.dataset.kind = "get";
-      const link = (f, t, on) => `<a class="big ${on ? "gold" : "white"}" href="${files + f}">${t}<i>${icon("down")}</i></a>`;
+      const link = (f, t, on) => `<a class="big ${on ? "gold" : "white"}" href="${f}">${t}<i>${icon("down")}</i></a>`;
       el.innerHTML = `<div class="get">${auto}<h2>No captain on one app? Move to the next.</h2>` + (desktop ? `<p>Enter your trip on the left. Uber and Ola will open here, on their own pages.</p></div>`
-        : `<p>Enter your trip once. RideSwitch opens Uber and Ola for you, watches the clock, and helps you switch when nobody accepts. Use it here, or get the app to see both pages side by side.</p>
-          <div class="row">${link("RideSwitch-Windows.exe", "Windows", windows)}${link("RideSwitch-Mac.dmg", "Mac", mac)}${link("RideSwitch-Android.apk", "Android", false)}</div>
-          <p class="note">These are test versions, so your computer or phone will warn you before opening them. On iPhone, open this website in Safari, press Share, then Add to Home Screen.</p></div>`);
+        : `<p>Enter your trip once. RideSwitch opens Uber and Ola for you, watches the clock, and helps you switch when nobody accepts. Use it here, or install it.</p>
+          <div class="row">${published ? link(files + "RideSwitch-Windows.exe", "Windows", windows) + link(files + "RideSwitch-Mac.dmg", "Mac", mac) : `<button class="big gold" data-do="get">Install on this computer<i>${icon("down")}</i></button>`}${link("RideSwitch-Android.apk", "Android app", false)}</div>
+          <p class="note">The Android app is a test version, so your phone will warn you before installing it. On iPhone, open this website in Safari, press Share, then Add to Home Screen.</p></div>`);
     }
     desktop?.place([null, null]); return;
   }
@@ -249,9 +249,9 @@ const does = {
   async get() {
     const phone = /Android/.test(navigator.userAgent), apple = /iPhone|iPad/.test(navigator.userAgent);
     if (install) { install.prompt(); install = null; return; }
-    const list = [["Android app (test)", "RideSwitch-Android.apk"], ["Windows app (test)", "RideSwitch-Windows.exe"], ["Mac app (test)", "RideSwitch-Mac.dmg"]];
-    const i = await question({ title: "Get the app", body: apple ? "On iPhone, open this website in Safari, press Share, then Add to Home Screen." : `${phone ? "You can also open your browser's menu and press Install app or Add to Home screen.\n\n" : ""}These are test versions, so your device will warn you before opening them.`, choices: [...(apple ? [] : list.map(l => l[0])), "Close"] });
-    if (!apple && list[i]) location.href = files + list[i][1];
+    const list = [["Android app (test)", "RideSwitch-Android.apk"], ...(published ? [["Windows app (test)", files + "RideSwitch-Windows.exe"], ["Mac app (test)", files + "RideSwitch-Mac.dmg"]] : [])];
+    const i = await question({ title: "Get the app", body: apple ? "On iPhone, open this website in Safari, press Share, then Add to Home Screen." : `${phone ? "Open your browser's menu and press Install app or Add to Home screen." : "In Chrome or Edge, press the install icon in the address bar. In Safari on a Mac, press File, then Add to Dock."}\n\nThe app below is a test version, so your device will warn you before installing it.`, choices: [...(apple ? [] : list.map(l => l[0])), "Close"] });
+    if (!apple && list[i]) location.href = list[i][1];
   },
   async signout() {
     if (await question({ title: "Sign out here?", body: "This removes your Uber and Ola sign-in from this app only. It does not cancel a ride.", choices: ["Keep me signed in", "Sign out"], strong: 0 }) !== 1) return;

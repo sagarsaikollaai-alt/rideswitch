@@ -5,3 +5,4 @@ build/
 node_modules/
 desktop/web/
 desktop/dist/
+!web/RideSwitch-Android.apk

@@ -4,8 +4,10 @@ on:
     branches: [main]
     paths: ["web/**", "desktop/**", "test/web/**", ".github/workflows/desktop.yml"]
   workflow_dispatch:
+    inputs:
+      publish: { description: "Put the installers on the public download page", type: boolean, default: false }
 permissions:
-  contents: write
+  contents: read
 concurrency: { group: desktop, cancel-in-progress: true }
 jobs:
   build:
@@ -29,7 +31,19 @@ jobs:
         run: npm install --no-save --prefix test/web playwright && node test/web/desktop.js
         timeout-minutes: 4
       - run: cd desktop && npm run dist
-      - name: Put it on the download page
-        run: |
-          gh release view test >/dev/null 2>&1 || gh release create test --prerelease --title "RideSwitch test version" --notes-file desktop/release.md || true
-          gh release upload test "desktop/dist/${{ matrix.file }}" --clobber
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.file }}", path: "desktop/dist/${{ matrix.file }}" }
+  publish:
+    # Only when the owner presses "Run workflow" on GitHub and ticks the box. A push never publishes.
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: files, merge-multiple: true }
+      - run: |
+          gh release view test >/dev/null 2>&1 || gh release create test --prerelease --title "RideSwitch test version" --notes-file desktop/release.md
+          gh release upload test files/* --clobber
