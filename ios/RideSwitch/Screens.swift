@@ -103,7 +103,7 @@ struct Home: View {
         return VStack(alignment: .leading, spacing: 4) {
             Text(fit.small ? "Where to?" : "Where\nto?").face(fit.small ? 32 : 42, true).foregroundStyle(.white).fixedSize(horizontal: true, vertical: true).accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
-            Text(fit.small ? "No captain?\nMove to the next app." : "No captain on one app?\nMove to the next.").face(fit.small ? 14 : 16).foregroundStyle(Color.mist)
+            Text(fit.small ? "No captain?\nMove to the next app." : "No captain on one app?\nMove to the next.").face(fit.small ? 14 : 16).foregroundStyle(Color.mist).fixedSize(horizontal: true, vertical: true)
         }
         .padding(.horizontal, 24).padding(.vertical, fit.small ? 14 : 20).frame(maxWidth: .infinity, minHeight: fit.small ? 112 : 184, alignment: .leading).card(.plum, 34)
         .overlay(alignment: .topTrailing) { Auto(width: w).offset(x: -4, y: fit.small ? -4 : -20) }.padding(.top, fit.small ? 0 : 14)
