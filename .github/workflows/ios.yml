@@ -4,7 +4,7 @@ on:
     paths: ["ios/**", ".github/workflows/ios.yml"]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: macos-15
@@ -27,3 +27,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: iphone, path: out }
+      - name: Keep the pictures with the test downloads
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          (cd out && zip -qr ../iPhone-test-pictures.zip . -x '*.zip')
+          gh release view test >/dev/null 2>&1 || gh release create test --prerelease --title "RideSwitch test version" --notes-file desktop/release.md || true
+          gh release upload test iPhone-test-pictures.zip --clobber

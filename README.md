@@ -1,15 +1,23 @@
 # RideSwitch (test version)
 
-For passengers, on Android (this folder) and iPhone (`ios/`). Enter a trip once, see Uber and Ola on their own web pages, and move to the other one when no captain accepts.
+For passengers, on the web (`web/`), Mac and Windows (`desktop/`), Android (this folder) and iPhone (`ios/`). Enter a trip once, see Uber and Ola on their own web pages, and move to the other one when no captain accepts.
 
 It does not read, change or fill in those pages, collect prices, or store logins. Uber's published API rules forbid comparing its prices with competitors, so any price table needs permission first. Read both companies' website terms before a public launch.
+
+## Website, Mac and Windows
+
+- `web/` is plain HTML, CSS and JavaScript with no libraries. It is also an installable web app. GitHub Pages serves it at https://sagarsaikollaai-alt.github.io/rideswitch/
+- Uber and Ola both refuse to be shown inside another website, so the website opens each in its own tab and keeps the clock. The wait is saved, so closing the tab does not lose it.
+- `desktop/` is an Electron window around the same screens, with the two real pages beside them. They run in a sandbox with no access to the computer. Run it with `cd desktop && npm install && npm start`.
+- Places come from Photon (OpenStreetMap data), a free shared service for light use. Move to a paid or own server before a public launch.
+- `.github/workflows/desktop.yml` tests both apps and puts the installers on the `test` release. They are not signed with paid certificates, so both systems warn first.
+- Tests: `node test/web/logic.js`, `node test/web/site.js`, `node test/web/desktop.js`.
 
 ## iPhone
 
 Open `ios/RideSwitch.xcodeproj` in Xcode 16 or newer (iOS 16 and up). SwiftUI, no other libraries. `Core.swift` holds the rules, `Page.swift` the web pages, `Model.swift` the trip and searches, `Look.swift` and `Screens.swift` the design.
 
 - `.github/workflows/ios.yml` builds it on a GitHub Mac, runs `LogicTests` and `UITests`, and keeps the pictures.
-- Not yet built on a Mac. So far only the logic checks have run, and the screens were compiled against small stand-ins for Apple's libraries.
 - Differences from Android: places come from Apple's map search, and tapped links to another address are reopened inside so that iOS does not hand them to the Uber or Ola app.
 - After adding a file, run `ruby ios/project.rb`.
 

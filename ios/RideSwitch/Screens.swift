@@ -188,7 +188,10 @@ struct Book: View {
             .buttonStyle(Press()).accessibilityAddTraits(on ? .isSelected : []).accessibilityIdentifier("tab-" + Links.names[i])
     }
     @ViewBuilder private var foot: some View {
-        if let on = m.flow.wait.on {
+        // While another screen covers this one, its buttons must not be there for VoiceOver either.
+        if m.flow.screen != .book {
+            Color.clear.frame(height: 90)
+        } else if let on = m.flow.wait.on {
             VStack(spacing: 10) {
                 Text((m.flow.cancelling ? "Cancel on this page, then switch  " : "Waiting on \(Links.names[on])  ") + m.waited).face(16, true).monospacedDigit().foregroundStyle(.white)
                 HStack(spacing: 8) { SmallButton(title: "Captain accepted", back: .gold) { m.go { f, t in f.accepted(t) } }; SmallButton(title: "Switch to \(Links.names[1 - on])") { m.go { f, _ in f.screen = .switching } } }

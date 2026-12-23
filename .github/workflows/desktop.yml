@@ -1,0 +1,35 @@
+name: Mac and Windows apps
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "desktop/**", "test/web/**", ".github/workflows/desktop.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: desktop, cancel-in-progress: true }
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, file: RideSwitch-Mac.dmg }
+          - { os: windows-latest, file: RideSwitch-Windows.exe }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults: { run: { shell: bash } }
+    env: { GH_TOKEN: "${{ github.token }}", CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node test/web/logic.js
+      - run: cd desktop && npm ci && npm run copy
+      - name: Press through the app
+        run: npm install --no-save --prefix test/web playwright && node test/web/desktop.js
+        timeout-minutes: 4
+      - run: cd desktop && npm run dist
+      - name: Put it on the download page
+        run: |
+          gh release view test >/dev/null 2>&1 || gh release create test --prerelease --title "RideSwitch test version" --notes-file desktop/release.md || true
+          gh release upload test "desktop/dist/${{ matrix.file }}" --clobber
